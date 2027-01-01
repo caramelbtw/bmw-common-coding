@@ -1,6 +1,14 @@
-# BMW Coding Master List
+# BMW Common Coding
 
-A comprehensive collection of coding options and feature activations for BMW vehicles, organized by body code.
+A comprehensive collection of coding options, retrofit plans, and regional defaults for BMW vehicles from E90 onward, organized by body code.
+
+## Regional Defaults (ECE vs US)
+
+Factory coding differences by chassis generation — lighting, units, comfort, media, ADAS, and emissions:
+
+- [E-Series Defaults](E_SERIES_DEFAULTS.md) — E70, E84, E89, E90 (FRM/CAS/CIC era)
+- [F-Series Defaults](F_SERIES_DEFAULTS.md) — F10 through F90 (FRM or BDC / NBT or MGU era)
+- [G-Series Defaults](G_SERIES_DEFAULTS.md) — G01 through G82 (BDC/MGU era, includes EV and M-specific)
 
 ## Body Codes
 
