@@ -1,15 +1,25 @@
 # F48 Retrofit Coding Plans
 
-Platform: F48/F39 (UKL)  
+Platform: F48/F39 (X1/X2, UKL)  
 Tools: E-Sys, BimmerCode
 
 > Physical hardware install required first. Always back up CAFD files before changes. UKL platform uses FRM.
+>
+> **Part numbers listed are BMW OEM.** Always verify against your VIN using ETK/RealOEM. Pre-LCI = 2015–2019, LCI = 2019–2022.
 
 ---
 
 ## Heated Seats
 
-**Parts needed:** Heated seat mats, wiring, buttons, IHKA module
+**Parts needed:**
+
+| Part | Pre-LCI | LCI | Notes |
+|------|---------|-----|-------|
+| Seat heating pad (driver, backrest) | 64 11 7 237 907 | 64 11 7 237 907 | |
+| Seat heating pad (driver, cushion) | 64 11 7 237 909 | 64 11 7 237 909 | |
+| Seat heating pad (pass, backrest) | 64 11 7 237 908 | 64 11 7 237 908 | |
+| Seat heating pad (pass, cushion) | 64 11 7 237 910 | 64 11 7 237 910 | |
+| Seat heating button | 61 31 9 350 851 | 61 31 9 459 893 | LCI revised |
 
 ### Coding — IHKA
 | Step | Module | FDL | Value |
@@ -27,7 +37,14 @@ Tools: E-Sys, BimmerCode
 
 ## Heated Steering Wheel
 
-**Parts needed:** Heated wheel, slip ring, wiring, button
+**Parts needed:**
+
+| Part | Pre-LCI | LCI | Notes |
+|------|---------|-----|-------|
+| Heated steering wheel | 32 30 6 854 753 | 32 30 6 854 753 | |
+| Heated M Sport wheel | 32 30 7 848 339 | 32 30 7 848 339 | |
+| Slip ring | 61 31 9 253 269 | 61 31 9 253 269 | |
+| Heating button | 61 31 9 350 852 | 61 31 9 459 894 | |
 
 ### Coding — IHKA
 | Step | Module | FDL | Value |
@@ -43,7 +60,12 @@ Tools: E-Sys, BimmerCode
 
 ## Folding Mirrors
 
-**Parts needed:** Power folding mirror assemblies, wiring
+**Parts needed:**
+
+| Part | Pre-LCI | LCI | Notes |
+|------|---------|-----|-------|
+| Power fold mirror (driver, LHD) | 51 16 7 378 923 | 51 16 7 459 821 | LCI restyled |
+| Power fold mirror (pass, LHD) | 51 16 7 378 924 | 51 16 7 459 822 | |
 
 ### Coding — FRM
 | Step | Module | FDL | Value |
@@ -56,7 +78,13 @@ Tools: E-Sys, BimmerCode
 
 ## Rear View Camera
 
-**Parts needed:** Camera module, trunk handle camera, LVDS cable
+**Parts needed:**
+
+| Part | Pre-LCI | LCI | Notes |
+|------|---------|-----|-------|
+| Camera module | 66 53 9 384 802 | 66 53 9 495 718 | LCI updated |
+| Tailgate handle with camera | 51 13 7 370 870 | 51 13 7 459 825 | |
+| LVDS cable | 61 11 9 345 730 | 61 11 9 345 730 | |
 
 ### Coding — HU_NBT
 | Step | Module | FDL | Value |
@@ -73,7 +101,13 @@ Tools: E-Sys, BimmerCode
 
 ## LED Headlights
 
-**Parts needed:** LED headlight assemblies, wiring adapter
+**Parts needed:**
+
+| Part | Pre-LCI | LCI | Notes |
+|------|---------|-----|-------|
+| LED headlight (driver) | 63 11 7 422 557 | 63 11 7 459 827 | LCI new design |
+| LED headlight (pass) | 63 11 7 422 558 | 63 11 7 459 828 | |
+| LED driver module | 63 11 7 427 613 | 63 11 7 459 829 | |
 
 ### Coding — FRM
 | Step | Module | FDL | Value |
@@ -90,7 +124,16 @@ Tools: E-Sys, BimmerCode
 
 ## Comfort Access
 
-**Parts needed:** CA handles, antennas, CA module
+**Parts needed:**
+
+| Part | Pre-LCI | LCI | Notes |
+|------|---------|-----|-------|
+| Comfort access module | 61 35 9 287 098 | 61 35 9 287 098 | |
+| CA door handle (front L) | 51 21 7 378 925 | 51 21 7 459 833 | |
+| CA door handle (front R) | 51 21 7 378 926 | 51 21 7 459 834 | |
+| CA door handle (rear L) | 51 22 7 378 927 | 51 22 7 459 835 | |
+| CA door handle (rear R) | 51 22 7 378 928 | 51 22 7 459 836 | |
+| Interior antenna set | 65 75 9 266 527 | 65 75 9 266 527 | |
 
 ### Coding — CAS
 | Step | Module | FDL | Value |
@@ -108,7 +151,12 @@ Tools: E-Sys, BimmerCode
 
 ## Apple CarPlay
 
-**Parts needed:** NBT Evo head unit (if not equipped), USB hub
+**Parts needed:**
+
+| Part | All Production | Notes |
+|------|---------------|-------|
+| NBT Evo head unit | 65 12 9 383 520 | Most F48 have NBT Evo |
+| USB hub | 84 10 9 353 083 | |
 
 ### Coding — HU_NBT
 | Step | Module | FDL | Value |
@@ -125,7 +173,12 @@ Tools: E-Sys, BimmerCode
 
 ## Electric Tailgate (Hands-Free)
 
-**Parts needed:** Foot kick sensor, wiring, tailgate ECU update
+**Parts needed:**
+
+| Part | All Production | Notes |
+|------|---------------|-------|
+| Foot kick sensor | 51 24 7 378 935 | F48-specific |
+| Sensor wiring | 61 12 9 378 936 | |
 
 ### Coding — FRM
 | Step | Module | FDL | Value |
@@ -142,7 +195,12 @@ Tools: E-Sys, BimmerCode
 
 ## Wireless Charging
 
-**Parts needed:** Wireless charging pad, NFC antenna, wiring
+**Parts needed:**
+
+| Part | All Production | Notes |
+|------|---------------|-------|
+| Wireless charging pad | 84 10 2 449 887 | Center console tray |
+| NFC antenna | 65 20 2 449 888 | For key pairing |
 
 ### Coding — HU_NBT
 | Step | Module | FDL | Value |

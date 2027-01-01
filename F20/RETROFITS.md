@@ -1,15 +1,25 @@
 # F20 Retrofit Coding Plans
 
-Platform: F20/F21  
+Platform: F20/F21 (1 Series)  
 Tools: E-Sys, BimmerCode
 
 > Physical hardware install required first. Always back up CAFD files before changes.
+>
+> **Part numbers listed are BMW OEM.** Always verify against your VIN using ETK/RealOEM. Pre-LCI = 2011–2015, LCI = 2015–2019.
 
 ---
 
 ## Heated Seats
 
-**Parts needed:** Heated seat mats, wiring, buttons, IHKA module
+**Parts needed:**
+
+| Part | Pre-LCI | LCI | Notes |
+|------|---------|-----|-------|
+| Seat heating pad (driver, backrest) | 64 11 7 237 907 | 64 11 7 237 907 | F-series element |
+| Seat heating pad (driver, cushion) | 64 11 7 237 909 | 64 11 7 237 909 | |
+| Seat heating pad (pass, backrest) | 64 11 7 237 908 | 64 11 7 237 908 | |
+| Seat heating pad (pass, cushion) | 64 11 7 237 910 | 64 11 7 237 910 | |
+| Seat heating button | 61 31 9 252 913 | 61 31 9 363 823 | LCI updated |
 
 ### Coding — IHKA
 | Step | Module | FDL | Value |
@@ -27,17 +37,19 @@ Tools: E-Sys, BimmerCode
 
 ## Heated Steering Wheel
 
-**Parts needed:** Heated wheel, slip ring, wiring, button
+**Parts needed:**
+
+| Part | Pre-LCI | LCI | Notes |
+|------|---------|-----|-------|
+| Heated steering wheel | 32 30 6 854 753 | 32 30 6 854 753 | |
+| Heated M Sport wheel | 32 30 7 848 339 | 32 30 7 848 339 | |
+| Slip ring / clockspring | 61 31 9 253 269 | 61 31 9 253 269 | |
+| Heating button | 61 31 9 252 914 | 61 31 9 363 824 | |
 
 ### Coding — IHKA
 | Step | Module | FDL | Value |
 |------|--------|-----|-------|
 | Enable heated steering wheel | IHKA | LENKRADHEIZUNG | aktiv |
-
-### Coding — SZL
-| Step | Module | FDL | Value |
-|------|--------|-----|-------|
-| Heated wheel button | SZL | LENKRADHEIZUNG_TASTER | aktiv |
 
 ### VO Changes
 | Step | Description |
@@ -48,7 +60,14 @@ Tools: E-Sys, BimmerCode
 
 ## M Sport Steering Wheel with Paddles
 
-**Parts needed:** M Sport wheel, airbag, paddles, wiring
+**Parts needed:**
+
+| Part | Pre-LCI | LCI | Notes |
+|------|---------|-----|-------|
+| M Sport wheel | 32 30 7 845 940 | 32 30 7 845 940 | |
+| M Sport airbag | 32 30 6 791 806 | 32 30 6 791 806 | |
+| Paddle shifter (left) | 61 31 7 843 489 | 61 31 7 843 489 | |
+| Paddle shifter (right) | 61 31 7 843 490 | 61 31 7 843 490 | |
 
 ### Coding — SZL
 | Step | Module | FDL | Value |
@@ -65,7 +84,12 @@ Tools: E-Sys, BimmerCode
 
 ## Folding Mirrors
 
-**Parts needed:** Power folding mirror assemblies, wiring
+**Parts needed:**
+
+| Part | Pre-LCI | LCI | Notes |
+|------|---------|-----|-------|
+| Power fold mirror (driver, LHD) | 51 16 7 285 009 | 51 16 7 345 681 | LCI restyled |
+| Power fold mirror (pass, LHD) | 51 16 7 285 010 | 51 16 7 345 682 | |
 
 ### Coding — FRM
 | Step | Module | FDL | Value |
@@ -78,7 +102,13 @@ Tools: E-Sys, BimmerCode
 
 ## Rear View Camera
 
-**Parts needed:** Camera module, trunk handle camera, LVDS cable
+**Parts needed:**
+
+| Part | Pre-LCI | LCI | Notes |
+|------|---------|-----|-------|
+| Camera module | 66 53 9 240 351 | 66 53 9 384 802 | LCI upgraded |
+| Tailgate handle with camera | 51 13 7 314 530 | 51 13 7 411 484 | F20-specific |
+| LVDS cable | 61 11 9 345 730 | 61 11 9 345 730 | |
 
 ### Coding — HU_NBT
 | Step | Module | FDL | Value |
@@ -95,7 +125,15 @@ Tools: E-Sys, BimmerCode
 
 ## LED Headlights
 
-**Parts needed:** LED headlight assemblies, wiring adapter, LED driver modules
+**Parts needed:**
+
+| Part | Pre-LCI | LCI | Notes |
+|------|---------|-----|-------|
+| Adaptive LED headlight (driver) | — | 63 11 7 419 625 | LCI only; pre-LCI was xenon max |
+| Adaptive LED headlight (pass) | — | 63 11 7 419 626 | |
+| LED driver module | — | 63 11 7 427 613 | |
+
+> Pre-LCI F20 offered halogen and xenon only. Full LED available from LCI onward.
 
 ### Coding — FRM
 | Step | Module | FDL | Value |
@@ -113,7 +151,16 @@ Tools: E-Sys, BimmerCode
 
 ## Comfort Access
 
-**Parts needed:** CA handles, antennas, CA module
+**Parts needed:**
+
+| Part | Pre-LCI | LCI | Notes |
+|------|---------|-----|-------|
+| Comfort access module | 61 35 9 287 098 | 61 35 9 287 098 | |
+| CA door handle (front L) | 51 21 7 292 745 | 51 21 7 400 535 | LCI new handles |
+| CA door handle (front R) | 51 21 7 292 746 | 51 21 7 400 536 | |
+| CA door handle (rear L) | 51 22 7 292 747 | 51 22 7 400 537 | |
+| CA door handle (rear R) | 51 22 7 292 748 | 51 22 7 400 538 | |
+| Interior antenna set | 65 75 9 266 527 | 65 75 9 266 527 | |
 
 ### Coding — CAS
 | Step | Module | FDL | Value |
@@ -131,7 +178,13 @@ Tools: E-Sys, BimmerCode
 
 ## Apple CarPlay (NBT Evo Retrofit)
 
-**Parts needed:** NBT Evo head unit (replaces NBT), USB hub, wiring
+**Parts needed:**
+
+| Part | Pre-LCI | LCI | Notes |
+|------|---------|-----|-------|
+| NBT Evo head unit | 65 12 5 A19 200 | 65 12 9 383 520 | |
+| USB hub | 84 10 9 353 083 | 84 10 9 353 083 | |
+| GPS/WiFi antenna | 65 20 9 325 718 | 65 20 9 325 718 | |
 
 ### Coding — HU_NBT
 | Step | Module | FDL | Value |
@@ -148,7 +201,13 @@ Tools: E-Sys, BimmerCode
 
 ## Ambient Lighting
 
-**Parts needed:** LED strips, ambient light module, wiring
+**Parts needed:**
+
+| Part | Pre-LCI | LCI | Notes |
+|------|---------|-----|-------|
+| Ambient light strip (door, L) | 63 31 9 351 879 | 63 31 9 351 879 | |
+| Ambient light strip (door, R) | 63 31 9 351 880 | 63 31 9 351 880 | |
+| Ambient module | 63 31 9 351 883 | 63 31 9 351 883 | |
 
 ### Coding — FRM
 | Step | Module | FDL | Value |
@@ -166,7 +225,14 @@ Tools: E-Sys, BimmerCode
 
 ## Harman Kardon Audio
 
-**Parts needed:** HK amplifier, speakers, subwoofer, wiring
+**Parts needed:**
+
+| Part | Pre-LCI | LCI | Notes |
+|------|---------|-----|-------|
+| HK amplifier | 65 12 9 312 593 | 65 12 9 383 520 | |
+| HK midrange (each door) | 65 13 9 169 690 | 65 13 9 169 690 | |
+| HK tweeter (each door) | 65 13 9 169 691 | 65 13 9 169 691 | |
+| HK subwoofer | 65 13 9 169 693 | 65 13 9 169 693 | |
 
 ### Coding — HU_NBT
 | Step | Module | FDL | Value |

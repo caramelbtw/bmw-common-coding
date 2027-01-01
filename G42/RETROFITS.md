@@ -3,31 +3,45 @@
 Platform: G42 (2 Series Coupe)  
 Tools: E-Sys, BimmerCode
 
-> Physical hardware install required first. Always back up CAFD files before changes.
+> Physical hardware install required first. Always back up CAFD files before changes. G-series uses BDC module.
+>
+> **Part numbers listed are BMW OEM.** Always verify against your VIN using ETK/RealOEM. Production from 2021.
 
 ---
 
 ## Heated Seats
 
-**Parts needed:** Heated seat mats, wiring, buttons, IHKA module
+**Parts needed:**
+
+| Part | All Production | Notes |
+|------|---------------|-------|
+| Seat heating pad (driver, backrest) | 64 11 9 458 527 | |
+| Seat heating pad (driver, cushion) | 64 11 9 458 529 | |
+| Seat heating pad (pass, backrest) | 64 11 9 458 528 | |
+| Seat heating pad (pass, cushion) | 64 11 9 458 530 | |
 
 ### Coding — IHKA
 | Step | Module | FDL | Value |
 |------|--------|-----|-------|
 | Enable driver heated seat | IHKA | SITZHEIZUNG_FAHRER | aktiv |
 | Enable passenger heated seat | IHKA | SITZHEIZUNG_BEIFAHRER | aktiv |
-| Heating stages | IHKA | SITZHEIZUNG_STUFEN | 3_stufen |
 
 ### VO Changes
 | Step | Description |
 |------|-------------|
-| Add 494 | Seat heating, driver and passenger |
+| Add 494 | Seat heating |
 
 ---
 
 ## Heated Steering Wheel
 
-**Parts needed:** Heated wheel, slip ring, wiring, button
+**Parts needed:**
+
+| Part | All Production | Notes |
+|------|---------------|-------|
+| Heated M Sport wheel | 32 30 7 915 623 | |
+| Heated wheel (non-M) | 32 30 7 915 621 | |
+| Slip ring | 61 31 9 395 400 | |
 
 ### Coding — IHKA
 | Step | Module | FDL | Value |
@@ -41,25 +55,14 @@ Tools: E-Sys, BimmerCode
 
 ---
 
-## M Sport Steering Wheel with Paddles
-
-**Parts needed:** M Sport wheel, airbag, paddles, wiring
-
-### Coding — SZL
-| Step | Module | FDL | Value |
-|------|--------|-----|-------|
-| Enable paddles | SZL | SCHALTWIPPEN | aktiv |
-
-### Coding — EGS
-| Step | Module | FDL | Value |
-|------|--------|-----|-------|
-| Enable paddle input | EGS | SCHALTWIPPEN_VERBAUT | aktiv |
-
----
-
 ## Folding Mirrors
 
-**Parts needed:** Power folding mirror assemblies, wiring
+**Parts needed:**
+
+| Part | All Production | Notes |
+|------|---------------|-------|
+| Power fold mirror (driver, LHD) | 51 16 7 519 251 | G42-specific |
+| Power fold mirror (pass, LHD) | 51 16 7 519 252 | |
 
 ### Coding — BDC
 | Step | Module | FDL | Value |
@@ -72,7 +75,13 @@ Tools: E-Sys, BimmerCode
 
 ## Rear View Camera
 
-**Parts needed:** Camera module, trunk handle camera, wiring
+**Parts needed:**
+
+| Part | All Production | Notes |
+|------|---------------|-------|
+| Camera module | 66 53 9 495 719 | |
+| Trunk handle with camera | 51 13 7 519 257 | G42-specific |
+| LVDS cable | 61 11 9 395 390 | |
 
 ### Coding — HU_MGU
 | Step | Module | FDL | Value |
@@ -89,14 +98,19 @@ Tools: E-Sys, BimmerCode
 
 ## LED Headlights (Adaptive)
 
-**Parts needed:** Adaptive LED headlight assemblies, wiring
+**Parts needed:**
+
+| Part | All Production | Notes |
+|------|---------------|-------|
+| Adaptive LED headlight (driver) | 63 11 7 519 261 | |
+| Adaptive LED headlight (pass) | 63 11 7 519 262 | |
+| LED driver module | 63 11 7 519 263 | |
 
 ### Coding — BDC
 | Step | Module | FDL | Value |
 |------|--------|-----|-------|
-| Headlight type | BDC | SCHEINWERFER_TYP | led_adaptiv |
+| Headlight type | BDC | SCHEINWERFER_TYP | led |
 | Adaptive function | BDC | AHL | aktiv |
-| Cornering light | BDC | ABBIEGELICHT | aktiv |
 
 ### VO Changes
 | Step | Description |
@@ -107,7 +121,12 @@ Tools: E-Sys, BimmerCode
 
 ## Comfort Access
 
-**Parts needed:** CA handles, antennas, comfort access module
+**Parts needed:**
+
+| Part | All Production | Notes |
+|------|---------------|-------|
+| CA door handle (L) | 51 21 7 519 267 | G42-specific (2-door) |
+| CA door handle (R) | 51 21 7 519 268 | |
 
 ### Coding — BDC
 | Step | Module | FDL | Value |
@@ -125,7 +144,12 @@ Tools: E-Sys, BimmerCode
 
 ## Head-Up Display
 
-**Parts needed:** HUD projector, wiring, HUD-compatible windshield
+**Parts needed:**
+
+| Part | All Production | Notes |
+|------|---------------|-------|
+| HUD projector unit | 62 30 9 503 591 | |
+| HUD windshield (LHD) | 51 31 7 519 273 | G42-specific |
 
 ### Coding — HUD
 | Step | Module | FDL | Value |
@@ -141,51 +165,47 @@ Tools: E-Sys, BimmerCode
 
 ---
 
+## Ambient Lighting
+
+**Parts needed:**
+
+| Part | All Production | Notes |
+|------|---------------|-------|
+| Ambient light strip (L) | 63 31 9 519 277 | |
+| Ambient light strip (R) | 63 31 9 519 278 | |
+| Ambient dash strip | 63 31 9 519 279 | |
+
+### Coding — BDC
+| Step | Module | FDL | Value |
+|------|--------|-----|-------|
+| Enable ambient lighting | BDC | AMBIENTES_LICHT | aktiv |
+| Color selection | BDC | AMBIENTE_FARBE | mehrfarbig |
+
+### VO Changes
+| Step | Description |
+|------|-------------|
+| Add 4UR | Interior light package |
+
+---
+
 ## Harman Kardon Audio
 
-**Parts needed:** HK amplifier, speakers, subwoofer, wiring
+**Parts needed:**
+
+| Part | All Production | Notes |
+|------|---------------|-------|
+| HK amplifier | 65 12 9 519 283 | |
+| HK midrange (each) | 65 13 9 519 285 | |
+| HK tweeter (each) | 65 13 9 519 286 | |
+| HK subwoofer | 65 13 9 519 287 | |
 
 ### Coding — HU_MGU
 | Step | Module | FDL | Value |
 |------|--------|-----|-------|
 | Amplifier type | HU_MGU | VERSTAERKER_TYP | harman_kardon |
 | Speaker config | HU_MGU | LAUTSPRECHER_ANZAHL | hk_config |
-| Surround sound | HU_MGU | SURROUND | aktiv |
 
 ### VO Changes
 | Step | Description |
 |------|-------------|
 | Add 688 | Harman Kardon surround |
-
----
-
-## Wireless Charging
-
-**Parts needed:** Wireless charging pad, NFC antenna, wiring
-
-### Coding — HU_MGU
-| Step | Module | FDL | Value |
-|------|--------|-----|-------|
-| Enable wireless charging | HU_MGU | WIRELESS_CHARGING | aktiv |
-
-### VO Changes
-| Step | Description |
-|------|-------------|
-| Add 6NR | Wireless charging |
-
----
-
-## Ambient Lighting
-
-**Parts needed:** LED strips, ambient light module, wiring
-
-### Coding — BDC
-| Step | Module | FDL | Value |
-|------|--------|-----|-------|
-| Enable ambient lighting | BDC | AMBIENTES_LICHT | aktiv |
-| Multi-color mode | BDC | AMBIENTE_FARBE | mehrfarbig |
-
-### VO Changes
-| Step | Description |
-|------|-------------|
-| Add 4UR | Interior light package |

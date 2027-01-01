@@ -4,12 +4,25 @@ Platform: E90/E91/E92/E93
 Tools: NCS Expert, E-Sys, WinKFP (for flashing)
 
 > Each retrofit requires the physical hardware install first. These are the coding/programming steps to activate the new hardware. Always back up your original coding (NCD/CAFD) before making changes.
+>
+> **Part numbers listed are BMW OEM.** Always verify against your VIN using ETK/RealOEM — production date, body style (sedan/touring/coupe/convertible), and LCI status affect fitment. Pre-LCI = 03/2005–08/2008, LCI = 09/2008–2011.
 
 ---
 
 ## Heated Seats
 
-**Parts needed:** Heated seat elements, wiring harness, seat heating button, IHKA control unit (if not equipped)
+**Parts needed:**
+
+| Part | Pre-LCI | LCI | Notes |
+|------|---------|-----|-------|
+| Seat heating pad (driver, backrest) | 64 11 6 927 901 | 64 11 6 927 901 | Same across production |
+| Seat heating pad (driver, cushion) | 64 11 6 927 903 | 64 11 6 927 903 | |
+| Seat heating pad (pass, backrest) | 64 11 6 927 902 | 64 11 6 927 902 | |
+| Seat heating pad (pass, cushion) | 64 11 6 927 904 | 64 11 6 927 904 | |
+| Seat heating button (driver) | 61 31 9 163 292 | 61 31 9 196 096 | LCI updated switch panel |
+| Seat heating button (passenger) | 61 31 9 163 293 | 61 31 9 196 097 | LCI updated switch panel |
+| IHKA control unit | 64 11 9 221 854 | 64 11 9 287 340 | Only if base car has no IHKA |
+| Wiring harness adapter | 61 11 9 125 037 | 61 11 9 125 037 | Under-seat harness |
 
 ### Coding — IHKA (Climate Control)
 | Step | Module | FDL | Value |
@@ -28,7 +41,15 @@ Tools: NCS Expert, E-Sys, WinKFP (for flashing)
 
 ## Heated Steering Wheel
 
-**Parts needed:** Heated steering wheel, wiring, button/switch
+**Parts needed:**
+
+| Part | Pre-LCI | LCI | Notes |
+|------|---------|-----|-------|
+| Heated steering wheel (standard) | 32 30 6 795 569 | 32 30 6 795 569 | Non-M Sport |
+| Heated steering wheel (M Sport) | 32 30 6 795 571 | 32 30 6 795 571 | Thicker grip |
+| Slip ring / clockspring | 61 31 9 122 509 | 61 31 9 122 509 | Must support heating circuit |
+| Heating button | 61 31 9 163 294 | 61 31 9 196 066 | LCI switch panel style |
+| Wiring adapter | 61 12 9 125 036 | 61 12 9 125 036 | Steering column to IHKA |
 
 ### Coding — IHKA
 | Step | Module | FDL | Value |
@@ -42,9 +63,17 @@ Tools: NCS Expert, E-Sys, WinKFP (for flashing)
 
 ---
 
-## Sport / M Steering Wheel
+## Sport / M Steering Wheel with Paddles
 
-**Parts needed:** M Sport steering wheel (with or without paddles), airbag, wiring adapter (if paddle shift)
+**Parts needed:**
+
+| Part | Pre-LCI | LCI | Notes |
+|------|---------|-----|-------|
+| M Sport wheel (non-heated) | 32 30 2 165 395 | 32 30 2 165 395 | Standard leather |
+| M Sport wheel (heated) | 32 30 6 795 571 | 32 30 6 795 571 | With heating element |
+| M Sport airbag | 32 30 6 780 476 | 32 30 6 780 476 | Round M badge |
+| Paddle shifter set | 61 31 9 210 592 (L) / 61 31 9 210 591 (R) | Same | Only for auto trans |
+| Wiring adapter (paddles) | 61 31 9 229 486 | 61 31 9 229 486 | SZL connector |
 
 ### Coding — SZL (Steering Column Switch Center)
 | Step | Module | FDL | Value |
@@ -62,7 +91,15 @@ Tools: NCS Expert, E-Sys, WinKFP (for flashing)
 
 ## Folding Mirrors (Manual to Power Fold)
 
-**Parts needed:** Power folding mirror assemblies, wiring harness, fold button
+**Parts needed:**
+
+| Part | Pre-LCI | LCI | Notes |
+|------|---------|-----|-------|
+| Power fold mirror (driver, LHD) | 51 16 7 189 955 | 51 16 7 189 955 | Heated + power fold |
+| Power fold mirror (pass, LHD) | 51 16 7 189 956 | 51 16 7 189 956 | |
+| Mirror fold switch | 61 31 6 962 506 | 61 31 9 196 092 | LCI has redesigned switch |
+| Wiring harness (door, L) | 61 12 9 217 024 | 61 12 9 217 024 | Or use existing if SA430 prewired |
+| Wiring harness (door, R) | 61 12 9 217 025 | 61 12 9 217 025 | |
 
 ### Coding — FRM
 | Step | Module | FDL | Value |
@@ -76,7 +113,15 @@ Tools: NCS Expert, E-Sys, WinKFP (for flashing)
 
 ## Rear View Camera
 
-**Parts needed:** Camera module, trunk handle with camera, wiring harness, video cable to CIC/NBT
+**Parts needed:**
+
+| Part | Pre-LCI | LCI | Notes |
+|------|---------|-----|-------|
+| Camera module | 66 53 9 240 351 | 66 53 9 240 351 | CMOS module |
+| Trunk handle with camera (sedan) | 51 13 7 187 262 | 51 13 7 187 262 | Integrated mount |
+| Trunk handle with camera (E91 touring) | 51 13 2 990 786 | 51 13 2 990 786 | Tailgate mount |
+| LVDS video cable | 61 11 9 345 730 | 61 11 9 345 730 | Camera to CIC |
+| CIC head unit (if upgrading from base) | 65 12 9 231 017 | 65 12 9 283 430 | CIC vs CIC mid |
 
 ### Coding — CIC / NBT (Head Unit)
 | Step | Module | FDL | Value |
@@ -95,7 +140,23 @@ Tools: NCS Expert, E-Sys, WinKFP (for flashing)
 
 ## LED Headlights (Halogen/Xenon to LED)
 
-**Parts needed:** LED headlight assemblies (OEM or aftermarket), wiring adapter, ballasts (if needed)
+**Parts needed:**
+
+| Part | Pre-LCI | LCI | Notes |
+|------|---------|-----|-------|
+| Xenon headlight (driver, pre-LCI) | 63 12 7 162 115 | — | Bi-xenon with AHL |
+| Xenon headlight (pass, pre-LCI) | 63 12 7 162 116 | — | |
+| LED angel eye bulb (pre-LCI xenon) | — | — | Aftermarket H8 LED; no OEM LED option pre-LCI |
+| LCI LED headlight (driver) | — | 63 11 7 273 215 | Full LED, LCI only |
+| LCI LED headlight (passenger) | — | 63 11 7 273 216 | Full LED, LCI only |
+| LCI LED ballast / driver | — | 63 11 7 271 901 | LED control unit |
+| Wiring adapter (pre-LCI to LCI headlight) | — | 61 12 2 179 237 | Plug adapter if swapping |
+| LCI tail light (sedan, outer L) | — | 63 21 7 289 427 | |
+| LCI tail light (sedan, outer R) | — | 63 21 7 289 428 | |
+| LCI tail light (sedan, inner L) | — | 63 21 7 289 429 | Trunk lid mount |
+| LCI tail light (sedan, inner R) | — | 63 21 7 289 430 | |
+
+> Pre-LCI E90 cannot accept OEM LED headlights without significant wiring changes. Most pre-LCI owners upgrade to xenon or aftermarket LED assemblies.
 
 ### Coding — FRM
 | Step | Module | FDL | Value |
@@ -115,7 +176,18 @@ Tools: NCS Expert, E-Sys, WinKFP (for flashing)
 
 ## Comfort Access (Keyless Entry)
 
-**Parts needed:** Comfort access door handles (all 4), trunk antenna, interior antennas, comfort access ECU
+**Parts needed:**
+
+| Part | Pre-LCI | LCI | Notes |
+|------|---------|-----|-------|
+| Comfort access ECU | 61 35 9 187 079 | 61 35 9 187 079 | SA 322 |
+| CA door handle (front L, LHD) | 51 21 7 063 261 | 51 21 7 230 073 | LCI different part |
+| CA door handle (front R, LHD) | 51 21 7 063 262 | 51 21 7 230 074 | |
+| CA door handle (rear L) | 51 22 7 063 263 | 51 22 7 230 075 | |
+| CA door handle (rear R) | 51 22 7 063 264 | 51 22 7 230 076 | |
+| Trunk antenna (sedan) | 65 75 9 145 752 | 65 75 9 145 752 | Capacitive sensor |
+| Interior antenna set | 65 75 9 119 968 | 65 75 9 119 968 | 5 interior antennas |
+| CAS module (CA-capable) | 61 35 9 147 195 | 61 35 9 226 238 | Must be CA-variant CAS |
 
 ### Coding — CAS
 | Step | Module | FDL | Value |
@@ -129,7 +201,18 @@ Tools: NCS Expert, E-Sys, WinKFP (for flashing)
 
 ## Apple CarPlay / NBT Evo Retrofit
 
-**Parts needed:** NBT Evo ID5/ID6 head unit, USB hub, wiring, touch controller (if upgrading from CIC)
+**Parts needed:**
+
+| Part | Pre-LCI | LCI | Notes |
+|------|---------|-----|-------|
+| NBT Evo ID5 head unit | 65 12 5 A19 200 | 65 12 5 A19 200 | Universal, requires coding |
+| NBT Evo ID6 head unit | 65 12 9 383 520 | 65 12 9 383 520 | Newer, iDrive 6 |
+| USB hub | 84 10 9 353 083 | 84 10 9 353 083 | For CarPlay connection |
+| Touch controller (iDrive) | 65 82 9 350 723 | 65 82 9 350 723 | Only if upgrading from CIC |
+| Wiring adapter (CIC to NBT) | 61 12 9 323 498 | 61 12 9 323 498 | Plug adapter for E9x |
+| GPS/WiFi antenna | 65 20 9 325 718 | 65 20 9 325 718 | Shark fin or roof mount |
+
+> This is a major retrofit. CIC to NBT Evo requires the adapter harness plus a compatible MOST bus setup. Most E90 owners use aftermarket CarPlay modules (Bimmertech CarPlay MMI) instead of full NBT swap.
 
 ### Coding — HU_NBT
 | Step | Module | FDL | Value |
@@ -150,7 +233,15 @@ Tools: NCS Expert, E-Sys, WinKFP (for flashing)
 
 ## Enhanced Bluetooth / Combox Retrofit
 
-**Parts needed:** Combox or TCB (Telematic Communication Box), shark fin antenna, wiring
+**Parts needed:**
+
+| Part | Pre-LCI | LCI | Notes |
+|------|---------|-----|-------|
+| Combox module | 84 10 9 257 163 | 84 10 9 257 163 | Bluetooth + apps |
+| TCB2 module (alternative) | 84 10 9 347 432 | 84 10 9 347 432 | Newer telematics box |
+| Shark fin antenna (with BT) | 65 20 9 168 522 | 65 20 9 168 522 | Combined GPS/BT/cellular |
+| USB/aux port | 84 10 9 123 739 | 84 10 9 123 739 | Center console mount |
+| MOST connector | 61 13 8 380 088 | 61 13 8 380 088 | Fiber optic loop |
 
 ### Coding — TCU / Combox
 | Step | Module | FDL | Value |
@@ -164,7 +255,16 @@ Tools: NCS Expert, E-Sys, WinKFP (for flashing)
 
 ## Ambient Lighting Retrofit
 
-**Parts needed:** LED strips, ambient light module, wiring harness
+**Parts needed:**
+
+| Part | Pre-LCI | LCI | Notes |
+|------|---------|-----|-------|
+| Ambient light strip (door, L) | 63 31 9 200 293 | 63 31 9 200 293 | Orange/white LED strip |
+| Ambient light strip (door, R) | 63 31 9 200 294 | 63 31 9 200 294 | |
+| Ambient light module | 63 31 9 200 295 | 63 31 9 200 295 | Dimming controller |
+| Wiring harness | 61 12 9 217 026 | 61 12 9 217 026 | Door to FRM |
+
+> E90 ambient lighting is limited to single-color (orange) door strips. Multi-color requires aftermarket.
 
 ### Coding — FRM
 | Step | Module | FDL | Value |
@@ -177,7 +277,14 @@ Tools: NCS Expert, E-Sys, WinKFP (for flashing)
 
 ## Digital Cluster Retrofit (Analog to Digital)
 
-**Parts needed:** 6WA digital instrument cluster, wiring adapter (if needed)
+**Parts needed:**
+
+| Part | Notes |
+|------|-------|
+| 6WA instrument cluster | 62 10 9 358 981 (E90 specific, must be virgin or coded to VIN) |
+| Wiring adapter | 61 12 9 292 542 (if pin layout differs) |
+
+> Not a common OEM retrofit for E90. The 6WA cluster was not factory-offered on E9x. Most owners use aftermarket digital clusters.
 
 ### Coding — KOMBI
 | Step | Module | FDL | Value |
@@ -195,7 +302,17 @@ Tools: NCS Expert, E-Sys, WinKFP (for flashing)
 
 ## Park Distance Control (PDC) Retrofit
 
-**Parts needed:** PDC sensors (front/rear), PDC module, wiring, bumper grommets
+**Parts needed:**
+
+| Part | Pre-LCI | LCI | Notes |
+|------|---------|-----|-------|
+| PDC module | 66 20 9 252 636 | 66 20 9 252 636 | SA 508 |
+| PDC sensor (each, standard color) | 66 20 9 196 705 | 66 20 9 196 705 | Must be color-matched or painted |
+| Front bumper grommet set | 66 20 9 139 867 | 66 20 9 139 867 | 4x drill templates |
+| Rear bumper grommet set | 66 20 9 139 868 | 66 20 9 139 868 | Pre-drilled on most models |
+| PDC button | 61 31 9 151 904 | 61 31 9 196 064 | LCI redesigned center stack |
+| Wiring harness (front) | 61 11 9 125 041 | 61 11 9 125 041 | |
+| Wiring harness (rear) | 61 11 9 125 042 | 61 11 9 125 042 | |
 
 ### Coding — PDC
 | Step | Module | FDL | Value |
